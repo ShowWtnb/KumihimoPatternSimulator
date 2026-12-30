@@ -25,12 +25,12 @@
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
-    "rm": "del docs /Q",
+    "rm": "if exist docs rmdir /S /Q docs",
     "mv": "move build docs",
-    "cpy": "mkdir docs > NUL 2>&1 && xcopy build docs /E /D",
+    "cpy": "xcopy build docs /E /I /Y /Q",
     "git": "git add . && git commit -m \"Edit Project Name\" && git push origin master",
-    "_pre_deploy": "npm run rm && npm run build && npm run cpy && npm run git",
-    "deploy": "npm run rm && npm run build && npm run cpy"
+    "_pre_deploy": "npm run build && npm run rm && npm run cpy && npm run git",
+    "deploy": "npm run build && npm run rm && npm run cpy"
   },
   "eslintConfig": {
     "extends": [
