@@ -115,20 +115,13 @@ function App() {
     setJsonSavedPattern(json);
   }
   function onSelectedColorChanged(event) {
-    if (jsonSavedPattern !== undefined) {
-      const value = event?.value
-      if (value !== undefined) {
-        for (let i = 0; i < jsonSavedPattern.length; i++) {
-          const element = jsonSavedPattern[i];
-          if (element.key === value.key) {
-            jsonSavedPattern[i] = value;
-            setJsonSavedPattern({ ...jsonSavedPattern });
-            const keySAVED_PATTERNS = 'SAVED_PATTERNS';
-            SaveLocalStorage(keySAVED_PATTERNS, JSON.stringify(jsonSavedPattern));
-          }
-        }
-      }
+    const value = event?.value;
+    if (value === undefined || !Array.isArray(jsonSavedPattern)) {
+      return;
     }
+    const patterns = jsonSavedPattern.map((element) => (element.key === value.key ? value : element));
+    setJsonSavedPattern(patterns);
+    SaveLocalStorage('SAVED_PATTERNS', JSON.stringify(patterns));
   }
   return (
     <div className="App">
