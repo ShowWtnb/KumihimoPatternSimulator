@@ -35,8 +35,11 @@ function App() {
       // console.log('App useEffect', savedJson);
       setJsonSavedPattern(savedJson);
     } else {
-      // TODO SAVED_PATTERNSになにも保存されていない場合
-      SaveLocalStorage(key, JSON.stringify(default_pattern));
+      // まだ何も保存されていない場合は既定のパターンを保存して表示する
+      const defaultJsonStr = JSON.stringify(default_pattern);
+      SaveLocalStorage(key, defaultJsonStr);
+      // 色の変更でdefault_patternが書き換わらないようにコピーを渡す
+      setJsonSavedPattern(JSON.parse(defaultJsonStr));
     }
   }, []);
 
