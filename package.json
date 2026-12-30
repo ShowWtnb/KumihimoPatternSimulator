@@ -87,6 +87,10 @@
     "ws@^8.0.0": "^8.23.0",
     "svgo@^2.0.0": "^2.8.4",
     "@svgr/webpack": "^8.1.0",
-    "webpack-dev-server": "^5.2.7"
+    "webpack-dev-server": "^5.2.7",
+    "html-minifier-terser": "$html-minifier-terser"
+  },
+  "devDependencies": {
+    "html-minifier-terser": "file:stubs/html-minifier-terser"
   }
 }
